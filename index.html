@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Em busca da cidade perdida</title>
+    
+    <!-- Fontes externas -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+    
+    <!-- Arquivo CSS Externo (opcional se usar os estilos abaixo) -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Estilos CSS do projeto -->
+    <style>
+        body {
+            background-color: #1D4221;
+            color: white;
+            font-family: "Bai Jamjuree", sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh; /* Alterado para ocupar a tela inteira */
+            margin: 0;
+        }
+
+        button {
+            background-color: #64A712;
+            color: white;
+            font-family: "Bai Jamjuree", sans-serif;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        /* Oculta os passos que não estão ativos */
+        .passo {
+            display: none;
+        }
+
+        /* Mostra apenas o passo ativo */
+        .passo.ativo {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <main>
+        <!-- Passo 0 (Inicial) -->
+        <div class="passo ativo" id="passo-0">
+            <p>Um dia desses, dentro de um livro da biblioteca da escola, descobri uma carta antiga sobre uma cidade perdida, escondida por riquezas e belezas naturais. Nessa carta, a autora deixa algumas pistas para encontrar essa cidade e eu decidi segui-las!</p>
+            <button class="btn-proximo" data-proximo="1">Viajar para o Rio de Janeiro</button>
+            <button class="btn-proximo" data-proximo="2">Viajar para Pernambuco</button>
+        </div>
+
+        <!-- Passo 1 (Exemplo de continuação) -->
+        <div class="passo" id="passo-1">
+            <p>Você escolheu o Rio de Janeiro. A pista leva você ao topo do Corcovado...</p>
+            <button class="btn-proximo" data-proximo="0">Voltar ao início</button>
+        </div>
+
+        <!-- Passo 2 (Exemplo de continuação) -->
+        <div class="passo" id="passo-2">
+            <p>Você escolheu Pernambuco. A pista leva você até as praias de Olinda...</p>
+            <button class="btn-proximo" data-proximo="0">Voltar ao início</button>
+        </div>
+    </main>
+
+    <!-- Código JavaScript para alternar as telas -->
+    <script>
+        const avanca = document.querySelectorAll('.btn-proximo');
+
+        avanca.forEach(button => {
+            button.addEventListener('click', function(){
+                const atual = document.querySelector('.ativo');
+                const proximoPasso = 'passo-' + this.getAttribute('data-proximo');
+
+                if (atual) {
+                    atual.classList.remove('ativo');
+                }
+                
+                const proximoElemento = document.getElementById(proximoPasso);
+                if (proximoElemento) {
+                    proximoElemento.classList.add('ativo');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
